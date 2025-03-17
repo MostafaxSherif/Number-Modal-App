@@ -1,0 +1,34 @@
+// RTL specific mixins and utilities
+@mixin rtl-property($property, $ltr-value, $rtl-value) {
+  [dir="ltr"] & {
+    #{$property}: $ltr-value;
+  }
+  
+  [dir="rtl"] & {
+    #{$property}: $rtl-value;
+  }
+}
+
+@mixin rtl-margin($left, $right) {
+  [dir="ltr"] & {
+    margin-left: $left;
+    margin-right: $right;
+  }
+  
+  [dir="rtl"] & {
+    margin-left: $right;
+    margin-right: $left;
+  }
+}
+
+@mixin rtl-padding($left, $right) {
+  [dir="ltr"] & {
+    padding-left: $left;
+    padding-right: $right;
+  }
+  
+  [dir="rtl"] & {
+    padding-left: $right;
+    padding-right: $left;
+  }
+}

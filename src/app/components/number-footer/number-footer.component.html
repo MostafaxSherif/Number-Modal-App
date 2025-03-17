@@ -1,0 +1,16 @@
+<div class="footer-container" [class.rtl]="isRtl" [class.ltr]="!isRtl">
+    <div class="creation-date">
+      <div class="footer-label">{{ isRtl ? 'تاريخ الإنشاء' : 'Creation Date' }}</div>
+      <div class="footer-value">{{ creationDate }} {{ creationTime }}</div>
+    </div>
+    
+    <div class="created-by">
+      <div class="footer-label">{{ isRtl ? 'تم الإنشاء بواسطة' : 'Created By' }}</div>
+      <div class="creator-info">
+        <div class="creator-avatar">
+          <img src="assets/images/avatar.png" alt="Creator Avatar">
+        </div>
+        <div class="creator-name">{{ createdBy }}</div>
+      </div>
+    </div>
+  </div>

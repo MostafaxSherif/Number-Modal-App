@@ -1,0 +1,69 @@
+<div class="table-container" [class.rtl]="isRtl" [class.ltr]="!isRtl">
+    <table class="number-table">
+      <thead>
+        <tr>
+          <th>{{ isRtl ? 'العميل' : 'Client' }}</th>
+          <th>{{ isRtl ? 'تاريخ التعيين' : 'Assignment Date' }}</th>
+          <th>{{ isRtl ? 'تاريخ إلغاء التعيين' : 'Cancellation Date' }}</th>
+          <th>{{ isRtl ? 'المسؤول عن التعيين' : 'Assignment Manager' }}</th>
+          <th>{{ isRtl ? 'الدقائق المحلية' : 'Local Minutes' }}</th>
+          <th>{{ isRtl ? 'الدقائق الدولية' : 'International Minutes' }}</th>
+          <th>{{ isRtl ? 'المبلغ' : 'Amount' }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of tableData">
+          <td class="client-cell">
+            <span class="client-icon"></span>
+            {{ row.client }}
+          </td>
+          <td>{{ row.assignmentDate }}</td>
+          <td>{{ row.cancellationDate }}</td>
+          <td>{{ row.assignmentManager }}</td>
+          <td>{{ row.localMinutes }}</td>
+          <td>{{ row.internationalMinutes }}</td>
+          <td>{{ row.amount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <div class="pagination-container">
+      <div class="pagination-controls">
+        <button 
+          class="pagination-arrow" 
+          [disabled]="pagination.currentPage === 1"
+          (click)="onPageChange(pagination.currentPage - 1)">
+          <span>{{ isRtl ? '›' : '‹' }}</span>
+        </button>
+        
+        <ng-container *ngFor="let page of getPageArray()">
+          <button 
+            class="pagination-page" 
+            [class.active]="page === pagination.currentPage"
+            (click)="onPageChange(page)">
+            {{ page }}
+          </button>
+        </ng-container>
+        
+        <button 
+          class="pagination-arrow" 
+          [disabled]="pagination.currentPage === pagination.totalPages"
+          (click)="onPageChange(pagination.currentPage + 1)">
+          <span>{{ isRtl ? '‹' : '›' }}</span>
+        </button>
+      </div>
+  
+      <div class="pagination-info">
+        <span>{{ isRtl ? 'من أصل' : 'of' }} {{ pagination.totalItems }}</span>
+        
+        <div class="items-per-page">
+          <select [(ngModel)]="pagination.itemsPerPage" (change)="loadTableData(1)">
+            <option [value]="10">10</option>
+            <option [value]="20">20</option>
+            <option [value]="50">50</option>
+          </select>
+          <span>{{ isRtl ? 'عرض' : 'Show' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>

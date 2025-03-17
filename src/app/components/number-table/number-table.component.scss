@@ -1,0 +1,152 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+@use 'styles/rtl' as *;
+
+
+.table-container {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.number-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  
+  th, td {
+    padding: 12px 16px;
+    text-align: start;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  th {
+    background-color: $bg-light;
+    color: $text-secondary;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  td {
+    color: $text-primary;
+  }
+  
+  tbody tr {
+    transition: background-color 0.2s;
+    
+    &:hover {
+      background-color: rgba($primary-color, 0.05);
+    }
+  }
+}
+
+.client-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.client-icon {
+  width: 16px;
+  height: 16px;
+  background-color: $success-color;
+  border-radius: 50%;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  
+  @include respond-to(mobile) {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination-arrow {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  &:hover:not(:disabled) {
+    background-color: $bg-light;
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  span {
+    font-size: 18px;
+  }
+}
+
+.pagination-page {
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  &:hover:not(.active) {
+    background-color: $bg-light;
+  }
+  
+  &.active {
+    background-color: $primary-color;
+    color: white;
+    border-color: $primary-color;
+  }
+}
+
+.pagination-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: $text-secondary;
+  font-size: 14px;
+}
+
+.items-per-page {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  select {
+    padding: 4px 8px;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    background-color: white;
+  }
+}
+
+// RTL specific styles
+.rtl {
+  .client-cell {
+    flex-direction: row-reverse;
+  }
+  
+  .items-per-page {
+    flex-direction: row-reverse;
+  }
+}

@@ -1,0 +1,54 @@
+<div class="number-header" [class.rtl]="isRtl" [class.ltr]="!isRtl">
+    <div class="number-section">
+      <div class="number-display">{{ numberDetails.number }}</div>
+      <div class="status-badge" [ngClass]="getStatusClass()">
+        {{ numberDetails.status }}
+      </div>
+    </div>
+  
+    <div class="info-grid">
+      <div class="info-row">
+        <div class="info-cell">
+          <div class="info-label">{{ isRtl ? 'اسم البروتوكول' : 'Protocol Name' }}</div>
+          <div class="info-value">{{ numberDetails.protocolName }}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">{{ isRtl ? 'الدولة' : 'Country' }}</div>
+          <div class="info-value country-value">
+            <img class="country-flag" src="assets/images/flags/{{ numberDetails.countryFlag }}.png" alt="Country Flag">
+            {{ numberDetails.country }}
+          </div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">{{ isRtl ? 'العميل الحالي' : 'Current Client' }}</div>
+          <div class="info-value client-value">
+            <span class="client-icon"></span>
+            {{ numberDetails.currentClient }}
+          </div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">{{ isRtl ? 'عدد الإمتدادات' : 'Extensions Count' }}</div>
+          <div class="info-value">{{ numberDetails.extensionsCount }}</div>
+        </div>
+      </div>
+  
+      <div class="info-row">
+        <div class="info-cell">
+          <div class="info-label">{{ isRtl ? 'تاريخ آخر شحنة' : 'Last Shipment Date' }}</div>
+          <div class="info-value">{{ numberDetails.lastShipmentDate }}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">{{ isRtl ? 'الرصيد الحالي' : 'Current Balance' }}</div>
+          <div class="info-value">{{ numberDetails.currentBalance }}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">{{ isRtl ? 'الرصيد المستخدم للعميل الحالي' : 'Client Balance' }}</div>
+          <div class="info-value">{{ numberDetails.clientBalance }}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">{{ isRtl ? 'الرصيد المستخدم للرقم ككل' : 'Total Balance' }}</div>
+          <div class="info-value">{{ numberDetails.totalBalance }}</div>
+        </div>
+      </div>
+    </div>
+  </div>

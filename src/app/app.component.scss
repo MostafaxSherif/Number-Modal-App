@@ -1,0 +1,76 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+@use 'styles/rtl' as *;
+@use 'sass:color';
+
+
+// Update any darken() function calls to use color.darken()
+// For example:
+.button {
+  &:hover {
+    background-color: color.scale($primary-color, $lightness: -10%);
+  }
+}
+
+.app-container {
+  min-height: 100vh;
+  font-family: 'Neo Sans Arabic', sans-serif;
+}
+
+.language-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1100;
+  
+  button {
+    padding: 8px 16px;
+    background-color: $primary-color;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Neo Sans Arabic', sans-serif;
+    
+    &:hover {
+      background-color: color.scale($primary-color, $lightness: -10%);
+    }
+  }
+}
+
+.demo-controls {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1100;
+  
+  .show-modal-btn {
+    padding: 8px 16px;
+    background-color: $secondary-color;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Neo Sans Arabic', sans-serif;
+    
+    &:hover {
+      background-color: color.scale($secondary-color, $lightness: -10%);
+    }
+  }
+}
+
+// RTL specific styles
+.rtl {
+  .language-toggle {
+    right: auto;
+    left: 20px;
+  }
+  
+  .demo-controls {
+    left: auto;
+    right: 20px;
+  }
+}
+
+// Rest of your app component styles
+

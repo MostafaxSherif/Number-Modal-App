@@ -1,0 +1,24 @@
+<div class="modal-overlay" [class.rtl]="isRtl" [class.ltr]="!isRtl">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="header-title">
+          <span class="hashtag">#</span>
+          <h2>{{ isRtl ? 'عرض الرقم' : 'Show Number' }}</h2>
+        </div>
+        <button class="close-button" (click)="closeModal()">
+          <span>×</span>
+        </button>
+      </div>
+  
+      <div class="modal-content">
+        <ng-container *ngIf="numberDetails">
+          <app-number-header [numberDetails]="numberDetails"></app-number-header>
+          <app-number-table></app-number-table>
+          <app-number-footer [createdBy]="numberDetails.createdBy" 
+                            [creationDate]="numberDetails.creationDate"
+                            [creationTime]="numberDetails.creationTime">
+          </app-number-footer>
+        </ng-container>
+      </div>
+    </div>
+  </div>
